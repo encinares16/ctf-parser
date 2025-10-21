@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>TC 90 - TCR 0 - Outgoing CTF</title>
+</head>
+<body>
+
+    <div class="sec-1">
+         <div class="head">
+            <h1>TC 90 - TCR 0 - Outgoing CTF</h1>
+         </div>
+         <div class="input-data">
+             <input type="text" id="input1" placeholder="Enter">
+             <button onclick="parse_tc_90()">Parse</button>
+             <button onclick="clearInput()">Clear</button>
+         </div>
+         <div class="sec-body">
+             <table>
+                <tr>
+                    <th>Position</th>
+                    <th>Field Length</th>
+                    <th>Format</th>
+                    <th>Contents</th>
+                    <th>Value</th>
+                </tr>
+                <tr><td>1–2</td><td>2</td><td>UN</td><td>Transaction Code</td><td><input type="text" id="field_1" readonly></td></tr>
+                <tr><td>3</td><td>1</td><td>UN</td><td>Transaction Code Qualifier</td><td><input type="text" id="field_2" readonly></td></tr>
+                <tr><td>4</td><td>1</td><td>UN</td><td>Transaction Component Sequence Number</td><td><input type="text" id="field_3" readonly></td></tr>
+                <tr><td>5-10</td><td>6</td><td>UN</td><td>Center Information Block (CIB)</td><td><input type="text" id="field_4" readonly></td></tr>
+                <tr><td>11-15</td><td>5</td><td>UN</td><td>Processing Date (YYDDD)</td><td><input type="text" id="field_5" readonly></td></tr>
+                <tr><td>16-30</td><td>15</td><td>UN</td><td>Destination Amount</td><td><input type="text" id="field_6" readonly></td></tr>
+                <tr><td>31-42</td><td>12</td><td>UN</td><td> Number of Monetary Transactions</td><td><input type="text" id="field_7" readonly></td></tr>
+                <tr><td>43-48</td><td>6</td><td>UN</td><td>Batch Number</td><td><input type="text" id="field_8" readonly></td></tr>
+                <tr><td> 49-60</td><td>12</td><td>UN</td><td>Number of TCRs</td><td><input type="text" id="field_9" readonly></td></tr>
+                <tr><td> 61-66</td><td>6</td><td>UN</td><td>Reserved</td><td><input type="text" id="field_10" readonly></td></tr>
+                <tr><td> 67-74</td><td>8</td><td>AN</td><td>Center Batch ID</td><td><input type="text" id="field_11" readonly></td></tr>
+                <tr><td>  75-83</td><td>9</td><td>UN</td><td>Number of Transactions</td><td><input type="text" id="field_12" readonly></td></tr>
+                <tr><td> 84-101</td><td>18</td><td>UN</td><td>Reserved</td><td><input type="text" id="field_13" readonly></td></tr>
+                <tr><td> 102-116</td><td>15</td><td>UN</td><td>Source Amount</td><td><input type="text" id="field_14" readonly></td></tr>
+                <tr><td>  117-131</td><td>15</td><td>UN</td><td>Reserved</td><td><input type="text" id="field_15" readonly></td></tr>
+                <tr><td> 132-146</td><td>15</td><td>UN</td><td>Reserved</td><td><input type="text" id="field_16" readonly></td></tr>
+                <tr><td> 147-161</td><td>15</td><td>UN</td><td>Reserved</td><td><input type="text" id="field_17" readonly></td></tr>
+                <tr><td> 162-168</td><td>7</td><td>AN</td><td>Reserved</td><td><input type="text" id="field_18" readonly></td></tr>
+         </div>
+    </div>
+
+
+    <script>
+        function parse_tc_90(){
+            
+            //GET Transaction code
+            const pos2 = document.getElementById("input1").value;
+            const pos2_parse = pos2.substring(0, 2);
+            document.getElementById("field_1").value = pos2_parse;
+
+             //Record Hash Total
+            const pos3 = document.getElementById("input1").value;
+            const pos3_parse = pos3.substring(2,3);
+            document.getElementById("field_2").value = pos3_parse;
+
+            //Center Information Block (CIB)
+            const pos4 = document.getElementById("input1").value;
+            const pos4_parse = pos4.substring(3,4);
+            document.getElementById("field_3").value = pos4_parse;
+
+            //Processing Date (YYDDD)
+            const pos5 = document.getElementById("input1").value;
+            const pos5_parse = pos5.substring(4,10);
+            document.getElementById("field_4").value = pos5_parse;
+
+            //Continuation Tape Indicator
+            const pos6 = document.getElementById("input1").value;
+            const pos6_parse = pos6.substring(10,15);
+            document.getElementById("field_5").value = pos6_parse;
+
+            //Group Data Indicator
+            const pos7 = document.getElementById("input1").value;
+            const pos7_parse = pos7.substring(15,30);
+            document.getElementById("field_6").value = pos7_parse;
+
+            //Table File Version Number
+            const pos8 = document.getElementById("input1").value;
+            const pos8_parse = pos8.substring(30,42);
+            document.getElementById("field_7").value = pos8_parse;
+
+            //Settlement Date (YYDDD)
+            const pos9 = document.getElementById("input1").value;
+            const pos9_parse = pos9.substring(42,48);
+            document.getElementById("field_8").value = pos9_parse;
+
+            //Reserved
+            const pos10 = document.getElementById("input1").value;
+            const pos10_parse = pos10.substring(48,60);
+            document.getElementById("field_9").value = pos10_parse;
+
+            //Release Number
+            const pos11 = document.getElementById("input1").value;
+            const pos11_parse = pos11.substring(60,66);
+            document.getElementById("field_10").value = pos11_parse;
+
+            const pos12 = document.getElementById("input1").value;
+            const pos12_parse = pos12.substring(66,74);
+            document.getElementById("field_11").value = pos12_parse;
+
+            const pos13 = document.getElementById("input1").value;
+            const pos13_parse = pos13.substring(74,83);
+            document.getElementById("field_12").value = pos13_parse;
+
+            const pos14 = document.getElementById("input1").value;
+            const pos14_parse = pos14.substring(83,101);
+            document.getElementById("field_13").value = pos14_parse;
+
+            const pos15 = document.getElementById("input1").value;
+            const pos15_parse = pos15.substring(101,116);
+            document.getElementById("field_14").value = pos15_parse;
+
+            const pos16 = document.getElementById("input1").value;
+            const pos16_parse = pos16.substring(116,131);
+            document.getElementById("field_15").value = pos16_parse;
+
+            const pos17 = document.getElementById("input1").value;
+            const pos17_parse = pos17.substring(131,146);
+            document.getElementById("field_16").value = pos17_parse;
+
+            const pos18 = document.getElementById("input1").value;
+            const pos18_parse = pos18.substring(146,161);
+            document.getElementById("field_17").value = pos18_parse;
+
+            const pos19 = document.getElementById("input1").value;
+            const pos19_parse = pos19.substring(161,168);
+            document.getElementById("field_18").value = pos19_parse;
+
+        }
+
+        function clearInput() {
+             document.getElementById("input1").value = "";
+        }
+    </script>
+
+</body>
+</html>

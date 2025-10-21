@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="sec-1">
+         <div class="head">
+            <h1>TC 05 - TCR 0</h1>
+         </div>
+         <div class="input-data">
+             <input type="text" id="input1" placeholder="Enter">
+             <button onclick="parse_tc_0500()">Parse</button>
+             <button onclick="clearInput()">Clear</button>
+         </div>
+         <div class="sec-body">
+             <table>
+                <tr>
+                    <th>Position</th>
+                    <th>Field Length</th>
+                    <th>Format</th>
+                    <th>Contents</th>
+                    <th>Value</th>
+                </tr>
+                <tr><td>1–2</td><td>2</td><td>UN</td><td>Transaction Code</td><td><input type="text" id="transaction_code" readonly></td></tr>
+                <tr><td>4</td><td>1</td><td>UN</td><td>Transaction Component Sequence Number</td><td><input type="text" id="transaction_csn" readonly></td></tr>
+                <tr><td>3</td><td>1</td><td>UN</td><td>Transaction Code Qualifier</td><td><input type="text" id="transaction_code_qualifier" readonly></td></tr>
+                <tr><td>5–20</td><td>16</td><td>UN</td><td>Account Number</td><td><input type="text" id="account_number" readonly></td></tr>
+                <tr><td>21–23</td><td>3</td><td>UN</td><td>Account Number Extension</td><td><input type="text" id="account_number_extension" readonly></td></tr>
+                <tr><td>24</td><td>1</td><td>AN</td><td>Floor Limit Indicator</td><td><input type="text" id="floor_limit_indicator" readonly></td></tr>
+                <tr><td>25</td><td>1</td><td>AN</td><td>CRB/Exception File Indicator</td><td><input type="text" id="crb_exception_file_indicator" readonly></td></tr>
+                <tr><td>26</td><td>1</td><td>AN</td><td>Reserved</td><td><input type="text" id="reserved" readonly></td></tr>
+                <tr><td>27–49</td><td>23</td><td>UN</td><td>Acquirer Reference Number</td><td><input type="text" id="acquirer_reference_number" readonly></td></tr>
+                <tr><td>50–57</td><td>8</td><td>UN</td><td>Acquirer's Business ID</td><td><input type="text" id="Acquirer_Business_ID" readonly></td></tr>
+                <tr><td>58–61</td><td>4</td><td>UN</td><td>Purchase Date (MMDD)</td><td><input type="text" id="Purchase_Date" readonly></td></tr>
+                <tr><td>62–73</td><td>12</td><td>UN</td><td>Destination Amount</td><td><input type="text" id="Destination_Amount" readonly></td></tr>
+                <tr><td>74–76</td><td>3</td><td>AN</td><td>Destination Currency Code</td><td><input type="text" id="Destination_Currency_Code" readonly></td></tr>
+                <tr><td>77–88</td><td>12</td><td>UN</td><td>Source Amount</td><td><input type="text" id="Source_Amount" readonly></td></tr>
+                <tr><td>89–91</td><td>3</td><td>AN</td><td>Source Currency Code</td><td><input type="text" id="Source_Currency_Code" readonly></td></tr>
+                <tr><td>92–116</td><td>25</td><td>AN</td><td>Merchant Name</td><td><input type="text" id="Merchant_Name" readonly></td></tr>
+                <tr><td>117–129</td><td>13</td><td>AN</td><td>Merchant City</td><td><input type="text" id="Merchant_City" readonly></td></tr>
+                <tr><td>130–132</td><td>3</td><td>AN</td><td>Merchant Country Code</td><td><input type="text" id="Merchant_Country_Code" readonly></td></tr>
+                <tr><td>133–136</td><td>4</td><td>UN</td><td>Merchant Category Code</td><td><input type="text" id="Merchant_Category_Code" readonly></td></tr>
+                <tr><td>137–141</td><td>5</td><td>UN</td><td>Merchant ZIP Code</td><td><input type="text" id="Merchant_ZIP_Code" readonly></td></tr>
+                <tr><td>142–144</td><td>3</td><td>AN</td><td>Merchant State/Province Code</td><td><input type="text" id="Merchant_State_Province_Code" readonly></td></tr>
+                <tr><td>145</td><td>1</td><td>AN</td><td>Requested Payment Service</td><td><input type="text" id="Requested_Payment_Service" readonly></td></tr>
+                <tr><td>146</td><td>1</td><td>AN</td><td>Number of Payment Forms</td><td><input type="text" id="Number_of_Payment_Forms" readonly></td></tr>
+                <tr><td>147</td><td>1</td><td>UN</td><td>Usage Code</td><td><input type="text" id="Usage_Code" readonly></td></tr>
+                <tr><td>148–149</td><td>2</td><td>UN</td><td>Reason Code</td><td><input type="text" id="Reason_Code" readonly></td></tr>
+                <tr><td>150</td><td>1</td><td>UN</td><td>Settlement Flag</td><td><input type="text" id="Settlement_Flag" readonly></td></tr>
+                <tr><td>151</td><td>1</td><td>AN</td><td>Authorization Characteristics Indicator</td><td><input type="text" id="Authorization_Characteristics_Indicator" readonly></td></tr>
+                <tr><td>152–157</td><td>6</td><td>AN</td><td>Authorization Code</td><td><input type="text" id="Authorization_Code" readonly></td></tr>
+                <tr><td>158</td><td>1</td><td>AN</td><td>POS Terminal Capability</td><td><input type="text" id="POS_Terminal_Capability" readonly></td></tr>
+                <tr><td>159</td><td>1</td><td>AN</td><td>Reserved</td><td><input type="text" id="Reserved_2" readonly></td></tr>
+                <tr><td>160</td><td>1</td><td>AN</td><td>Cardholder ID Method</td><td><input type="text" id="Cardholder_ID_Method" readonly></td></tr>
+                <tr><td>161</td><td>1</td><td>AN</td><td>Collection-Only Flag</td><td><input type="text" id="Collection_Only_Flag" readonly></td></tr>
+                <tr><td>162–163</td><td>2</td><td>AN</td><td>POS Entry Mode</td><td><input type="text" id="POS_Entry_Mode" readonly></td></tr>
+                <tr><td>164–167</td><td>4</td><td>UN</td><td>Central Processing Date (YDDD)</td><td><input type="text" id="Central_Processing_Date" readonly></td></tr>
+                <tr><td>168</td><td>1</td><td>AN</td><td>Reimbursement Attribute</td><td><input type="text" id="Reimbursement_Attribute" readonly></td></tr>
+             </table>
+         </div>
+    </div>
+
+
+    <script>
+        function parse_tc_0500(){
+            
+            //GET Transaction code
+            const pos2 = document.getElementById("input1").value;
+            const pos2_parse = pos2.substring(0, 2);
+            document.getElementById("transaction_code").value = pos2_parse;
+
+             //Get Transaction code qualifier
+            const pos3 = document.getElementById("input1").value;
+            const pos3_parse = pos3.substring(2,3);
+            document.getElementById("transaction_code_qualifier").value = pos3_parse;
+
+            //Get Transaction sequence number
+            const pos4 = document.getElementById("input1").value;
+            const pos4_parse = pos3.substring(3,4);
+            document.getElementById("transaction_csn").value = pos4_parse;
+
+            //Get account_number
+            const pos20 = document.getElementById("input1").value;
+            const pos20_parse = pos20.substring(4,20);
+            document.getElementById("account_number").value = pos20_parse;
+
+            //Get account_number_extension
+            const pos23 = document.getElementById("input1").value;
+            const pos23_parse = pos23.substring(20,23);
+            document.getElementById("account_number_extension").value = pos23_parse;
+
+            //Get floor_limit_indicator
+            const pos24 = document.getElementById("input1").value;
+            const pos24_parse = pos24.substring(23,24);
+            document.getElementById("floor_limit_indicator").value = pos24_parse;
+
+            //Get crb_exception_file_indicator
+            const pos25 = document.getElementById("input1").value;
+            const pos25_parse = pos25.substring(24,25);
+            document.getElementById("crb_exception_file_indicator").value = pos25_parse;
+
+            //Get reserved
+            const pos26 = document.getElementById("input1").value;
+            const pos26_parse = pos26.substring(25,26);
+            document.getElementById("reserved").value = pos26_parse;
+
+            //Get acquirer_reference_number
+            const pos49 = document.getElementById("input1").value;
+            const pos49_parse = pos49.substring(26,49);
+            document.getElementById("acquirer_reference_number").value = pos49_parse;
+
+            //Get  Acquirer_Business_ID
+            const pos57 = document.getElementById("input1").value;
+            const pos57_parse = pos57.substring(49,57);
+            document.getElementById("Acquirer_Business_ID").value = pos57_parse;
+
+            //Get Purchase_Date 
+            const pos61 = document.getElementById("input1").value;
+            const pos61_parse = pos61.substring(57,61);
+            document.getElementById("Purchase_Date").value = pos61_parse;
+
+            //Get Destination_Amount
+            const pos73 = document.getElementById("input1").value;
+            const pos73_parse = pos73.substring(61,73);
+            document.getElementById("Destination_Amount").value = pos73_parse;
+
+            //Get Destination_Currency_Code
+            const pos76 = document.getElementById("input1").value;
+            const pos76_parse = pos76.substring(73,76);
+            document.getElementById("Destination_Currency_Code").value = pos76_parse;
+
+            //Get Source_Amount
+            const pos88 = document.getElementById("input1").value;
+            const pos88_parse = pos88.substring(76,88);
+            document.getElementById("Source_Amount").value = pos88_parse;
+
+            //Get Source_Currency_Code
+            const pos91 = document.getElementById("input1").value;
+            const pos91_parse = pos91.substring(88,91);
+            document.getElementById("Source_Currency_Code").value = pos91_parse;
+
+            //Get Merchant_Name
+            const pos116 = document.getElementById("input1").value;
+            const pos116_parse = pos116.substring(91,116);
+            document.getElementById("Merchant_Name").value = pos116_parse;
+
+            //Get Merchant_City
+            const pos129 = document.getElementById("input1").value;
+            const pos129_parse = pos129.substring(116,129);
+            document.getElementById("Merchant_City").value = pos129_parse;
+
+            //Get  Merchant_Country_Code
+            const pos132 = document.getElementById("input1").value;
+            const pos132_parse = pos132.substring(129,132);
+            document.getElementById("Merchant_Country_Code").value = pos132_parse;
+
+            //Get   Merchant_Category_Code
+            const pos136 = document.getElementById("input1").value;
+            const pos136_parse = pos136.substring(132,136);
+            document.getElementById("Merchant_Category_Code").value = pos136_parse;
+
+            //Get  Merchant_ZIP_Code
+            const pos141 = document.getElementById("input1").value;
+            const pos141_parse = pos141.substring(136,141);
+            document.getElementById("Merchant_ZIP_Code").value = pos141_parse;
+
+            //Get   Merchant_State_Province_Code
+            const pos144 = document.getElementById("input1").value;
+            const pos144_parse = pos144.substring(141,144);
+            document.getElementById("Merchant_State_Province_Code").value = pos144_parse;
+
+            //Get   Requested_Payment_Service
+            const pos145 = document.getElementById("input1").value;
+            const pos145_parse = pos145.substring(144,145);
+            document.getElementById("Requested_Payment_Service").value = pos145_parse;
+
+            //Get Number_of_Payment_Forms
+            const pos146 = document.getElementById("input1").value;
+            const pos146_parse = pos146.substring(145,146);
+            document.getElementById("Number_of_Payment_Forms").value = pos146_parse;
+
+            //Get Usage_Code
+            const pos147 = document.getElementById("input1").value;
+            const pos147_parse = pos147.substring(146,147);
+            document.getElementById("Usage_Code").value = pos147_parse;
+
+            //Get Reason_Code
+            const pos149 = document.getElementById("input1").value;
+            const pos149_parse = pos149.substring(147,149);
+            document.getElementById("Reason_Code").value = pos149_parse;
+
+            //Get  Settlement_Flag
+            const pos150 = document.getElementById("input1").value;
+            const pos150_parse = pos150.substring(149,150);
+            document.getElementById("Settlement_Flag").value = pos150_parse;
+
+            //Get   Authorization_Characteristics_Indicator
+            const pos151 = document.getElementById("input1").value;
+            const pos151_parse = pos151.substring(150,151);
+            document.getElementById("Authorization_Characteristics_Indicator").value = pos151_parse;
+
+            //Get Authorization_Code
+            const pos157 = document.getElementById("input1").value;
+            const pos157_parse = pos157.substring(151,157);
+            document.getElementById("Authorization_Code").value = pos157_parse;
+
+            //Get POS_Terminal_Capability
+            const pos158 = document.getElementById("input1").value;
+            const pos158_parse = pos158.substring(157,158);
+            document.getElementById("POS_Terminal_Capability").value = pos158_parse;
+
+            //Get Reserved_2
+            const pos159 = document.getElementById("input1").value;
+            const pos159_parse = pos159.substring(158,159);
+            document.getElementById("Reserved_2").value = pos159_parse;
+
+            //Get Cardholder_ID_Method
+            const pos160 = document.getElementById("input1").value;
+            const pos160_parse = pos160.substring(159,160);
+            document.getElementById("Cardholder_ID_Method").value = pos160_parse;
+
+            //Get  Collection_Only_Flag
+            const pos161 = document.getElementById("input1").value;
+            const pos161_parse = pos161.substring(160,161);
+            document.getElementById("Collection_Only_Flag").value = pos161_parse;
+
+            //Get  POS_Entry_Mode
+            const pos163 = document.getElementById("input1").value;
+            const pos163_parse = pos163.substring(161,163);
+            document.getElementById("POS_Entry_Mode").value = pos163_parse;
+
+            //Get  Central_Processing_Date
+            const pos167 = document.getElementById("input1").value;
+            const pos167_parse = pos167.substring(163,167);
+            document.getElementById("Central_Processing_Date").value = pos167_parse;
+
+            //Get   Reimbursement_Attribute
+            const pos168 = document.getElementById("input1").value;
+            const pos168_parse = pos168.substring(167,168);
+            document.getElementById("Reimbursement_Attribute").value = pos168_parse;
+
+        }
+
+        function clearInput() {
+             document.getElementById("input1").value = "";
+        }
+    </script>
+
+</body>
+</html>

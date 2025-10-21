@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MDR With Sharing and Tax</title>
+</head>
+<body>
+  <h2>MDR Paid by the Merchant & Branch</h2>
+
+  <label>Transaction Amount: <input type="number" id="amount" value="2500.00" /></label><br><br>
+  <label>MDR Fixed Fee: <input type="number" id="fixedFee" value="20.00" /></label><br><br>
+  <label>MDR Percentage (%): <input type="number" id="percentage" value="1" /></label><br><br>
+  <label>MDR Sharing (Merchant %): <input type="number" id="sharingMerchant" value="50" /></label><br><br>
+  <label>Withholding Tax (%): <input type="number" id="withholdingTax" value="0.5" /></label><br><br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <h3>Results:</h3>
+  <div id="results"></div>
+
+  <script>
+    function calculate() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const fixedFee = parseFloat(document.getElementById("fixedFee").value);
+      const percentage = parseFloat(document.getElementById("percentage").value) / 100;
+      const sharingMerchant = parseFloat(document.getElementById("sharingMerchant").value) / 100;
+      const sharingBranch = 1 - sharingMerchant;
+      const withholdingTax = parseFloat(document.getElementById("withholdingTax").value) / 100;
+
+      // Fixed Fee Path
+      const sharedFixedFee = fixedFee * sharingMerchant;
+      const withholdingFixed = amount * withholdingTax;
+      const netFixed = amount - (sharedFixedFee + withholdingFixed);
+
+      // Percentage Path
+      const mdrSharingRate = percentage * sharingMerchant;
+      const mdrSharedAmount = amount * mdrSharingRate;
+      const withholdingPercent = amount * withholdingTax;
+      const netPercent = amount - (mdrSharedAmount + withholdingPercent);
+
+      document.getElementById("results").innerHTML = `
+        <strong>Fixed Fee Calculation:</strong><br>
+        Shared Fixed Fee = ${fixedFee.toFixed(2)} × ${sharingMerchant} = ${sharedFixedFee.toFixed(2)}<br>
+        Withholding Tax = ${amount.toFixed(2)} × ${withholdingTax} = ${withholdingFixed.toFixed(2)}<br>
+        Net Proceeds = ${amount.toFixed(2)} - (${sharedFixedFee.toFixed(2)} + ${withholdingFixed.toFixed(2)}) = <strong>${netFixed.toFixed(2)}</strong><br><br>
+
+        <strong>Percentage Calculation:</strong><br>
+        MDR Sharing % = ${percentage} × ${sharingMerchant} = ${mdrSharingRate.toFixed(4)}<br>
+        MDR Shared Amount = ${amount.toFixed(2)} × ${mdrSharingRate.toFixed(4)} = ${mdrSharedAmount.toFixed(2)}<br>
+        Withholding Tax = ${amount.toFixed(2)} × ${withholdingTax} = ${withholdingPercent.toFixed(2)}<br>
+        Net Proceeds = ${amount.toFixed(2)} - (${mdrSharedAmount.toFixed(2)} + ${withholdingPercent.toFixed(2)}) = <strong>${netPercent.toFixed(2)}</strong>
+      `;
+    }
+  </script>
+</body>
+</html>

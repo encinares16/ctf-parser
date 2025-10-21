@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="sec-1">
+         <div class="head">
+            <h1>TC 05 - TCR 7 Chip Card Transaction Data</h1>
+         </div>
+         <div class="input-data">
+             <input type="text" id="input1" placeholder="Enter">
+             <button onclick="parse_tc_0507()">Parse</button>
+             <button onclick="clearInput()">Clear</button>
+         </div>
+         <div class="sec-body">
+             <table>
+                <tr>
+                    <th>Position</th>
+                    <th>Field Length</th>
+                    <th>Format</th>
+                    <th>Contents</th>
+                    <th>Value</th>
+                </tr>
+                <tr><td>1–2</td><td>2</td><td>UN</td><td>Transaction Code</td><td><input type="text" id="transaction_code" readonly></td></tr>
+                <tr><td>3</td><td>1</td><td>UN</td><td>Transaction Code Qualifier</td><td><input type="text" id="transaction_code_qualifier" readonly></td></tr>
+                <tr><td>4</td><td>1</td><td>UN</td><td>Transaction Component Sequence Number</td><td><input type="text" id="transaction_csn" readonly></td></tr>
+                <tr><td>5–6</td><td>2</td><td>AN</td><td>Transaction Type</td><td><input type="text" id="transaction_type" readonly></td></tr>
+                <tr><td>7–9</td><td>3</td><td>UN</td><td>Card Sequence Number</td><td><input type="text" id="card_sequence_number" readonly></td></tr>
+                <tr><td>10–15</td><td>6</td><td>UN</td><td>Terminal Transaction Date</td><td><input type="text" id="terminal_transaction_date" readonly></td></tr>
+                <tr><td>16–21</td><td>6</td><td>DX</td><td>Terminal Capability Profile</td><td><input type="text" id="terminal_capability_profile" readonly></td></tr>
+                <tr><td>22–24</td><td>3</td><td>UN</td><td>Terminal Country Code</td><td><input type="text" id="terminal_country_code" readonly></td></tr>
+                <tr><td>25–32</td><td>8</td><td>AN</td><td>Terminal Serial Number</td><td><input type="text" id="terminal_serial_number" readonly></td></tr>
+                <tr><td>33–40</td><td>8</td><td>DX</td><td>Unpredictable Number</td><td><input type="text" id="unpredictable_number" readonly></td></tr>
+                <tr><td>41–44</td><td>4</td><td>DX</td><td>Application Transaction Counter</td><td><input type="text" id="app_transaction_counter" readonly></td></tr>
+                <tr><td>45–48</td><td>4</td><td>DX</td><td>Application Interchange Profile</td><td><input type="text" id="app_interchange_profile" readonly></td></tr>
+                <tr><td>49–64</td><td>16</td><td>DX</td><td>Cryptogram</td><td><input type="text" id="cryptogram" readonly></td></tr>
+                <tr><td>65–66</td><td>2</td><td>DX</td><td>Issuer Application Data, Byte 2</td><td><input type="text" id="issuer_app_byte_2" readonly></td></tr>
+                <tr><td>67–68</td><td>2</td><td>DX</td><td>Issuer Application Data, Byte 3</td><td><input type="text" id="issuer_app_byte_3" readonly></td></tr>
+                <tr><td>69–78</td><td>10</td><td>DX</td><td>Terminal Verification Results</td><td><input type="text" id="terminal_verification_result" readonly></td></tr>
+                <tr><td>79–86</td><td>8</td><td>DX</td><td>Issuer Application Data, Byte 4–7</td><td><input type="text" id="issuer_app_byte_4_7" readonly></td></tr>
+                <tr><td>87–98</td><td>12</td><td>UN</td><td>Cryptogram Amount</td><td><input type="text" id="cryptogram_amount" readonly></td></tr>
+                <tr><td>99–100</td><td>2</td><td>DX</td><td>Issuer Application Data, Byte 8</td><td><input type="text" id="issuer_app_byte_8" readonly></td></tr>
+                <tr><td>101–116</td><td>16</td><td>DX</td><td>Issuer Application Data, Byte 9–16</td><td><input type="text" id="issuer_app_byte_9_16" readonly></td></tr>
+                <tr><td>117–118</td><td>2</td><td>DX</td><td>Issuer Application Data, Byte 1</td><td><input type="text" id="issuer_app_byte_1" readonly></td></tr>
+                <tr><td>119–120</td><td>2</td><td>DX</td><td>Issuer Application Data, Byte 17</td><td><input type="text" id="issuer_app_byte_17" readonly></td></tr>
+                <tr><td>121–150</td><td>30</td><td>DX</td><td>Issuer Application Data, Byte 18–32</td><td><input type="text" id="issuer_app_byte_18_32" readonly></td></tr>
+                <tr><td>151–158</td><td>8</td><td>DX</td><td>Form Factor Indicator</td><td><input type="text" id="form_factor_indicator" readonly></td></tr>
+                <tr><td>159–168</td><td>10</td><td>DX</td><td>Issuer Script 1 Results</td><td><input type="text" id="issuer_scipt_1_result" readonly></td></tr>
+             </table>
+         </div>
+    </div>
+
+
+    <script>
+        function parse_tc_0507(){
+            
+            //GET Transaction code
+            const pos2 = document.getElementById("input1").value;
+            const pos2_parse = pos2.substring(0, 2);
+            document.getElementById("transaction_code").value = pos2_parse;
+
+             //Get Transaction code qualifier
+            const pos3 = document.getElementById("input1").value;
+            const pos3_parse = pos3.substring(2,3);
+            document.getElementById("transaction_code_qualifier").value = pos3_parse;
+
+            //Get Transaction sequence number
+            const pos4 = document.getElementById("input1").value;
+            const pos4_parse = pos3.substring(3,4);
+            document.getElementById("transaction_csn").value = pos4_parse;
+
+            //Get transaction_type 
+            const pos6 = document.getElementById("input1").value;
+            const pos6_parse = pos6.substring(4,6);
+            document.getElementById("transaction_type").value = pos6_parse;
+
+            //Get card_sequence_number
+            const pos9 = document.getElementById("input1").value;
+            const pos9_parse = pos9.substring(6,9);
+            document.getElementById("card_sequence_number").value = pos9_parse;
+
+            //Get terminal_transaction_date
+            const pos15 = document.getElementById("input1").value;
+            const pos15_parse = pos15.substring(9,15);
+            document.getElementById("terminal_transaction_date").value = pos15_parse;
+
+            //Get terminal_capability_profile
+            const pos21 = document.getElementById("input1").value;
+            const pos21_parse = pos21.substring(15,21);
+            document.getElementById("terminal_capability_profile").value = pos21_parse;
+
+            //Get terminal_country_code
+            const pos24 = document.getElementById("input1").value;
+            const pos24_parse = pos24.substring(21,24);
+            document.getElementById("terminal_country_code").value = pos24_parse;
+
+            //Get terminal_serial_number
+            const pos32 = document.getElementById("input1").value;
+            const pos32_parse = pos32.substring(24,32);
+            document.getElementById("terminal_serial_number").value = pos32_parse;
+
+            //Get unpredictable_number
+            const pos40 = document.getElementById("input1").value;
+            const pos40_parse = pos40.substring(32,40);
+            document.getElementById("unpredictable_number").value = pos40_parse;
+
+            //Get app_transaction_counter
+            const pos44 = document.getElementById("input1").value;
+            const pos44_parse = pos44.substring(40,44);
+            document.getElementById("app_transaction_counter").value = pos44_parse;
+
+            //Get app_interchange_profile
+            const pos48 = document.getElementById("input1").value;
+            const pos48_parse = pos48.substring(44,48);
+            document.getElementById("app_interchange_profile").value = pos48_parse;
+
+            //Get cryptogram 
+            const pos64 = document.getElementById("input1").value;
+            const pos64_parse = pos64.substring(48,64);
+            document.getElementById("cryptogram").value = pos64_parse;
+
+            //Get issuer_app_byte_2 
+            const pos66 = document.getElementById("input1").value;
+            const pos66_parse = pos66.substring(64,66);
+            document.getElementById("issuer_app_byte_2").value = pos66_parse;
+
+            //Get issuer_app_byte_3
+            const pos68 = document.getElementById("input1").value;
+            const pos68_parse = pos68.substring(66,68);
+            document.getElementById("issuer_app_byte_3").value = pos68_parse;
+
+            //Get terminal_verification_result
+            const pos78 = document.getElementById("input1").value;
+            const pos78_parse = pos78.substring(68,78);
+            document.getElementById("terminal_verification_result").value = pos78_parse;
+
+            //Get issuer_app_byte_4_7
+            const pos86 = document.getElementById("input1").value;
+            const pos86_parse = pos86.substring(78,86);
+            document.getElementById("issuer_app_byte_4_7").value = pos86_parse;
+
+            //Get cryptogram_amount
+            const pos98 = document.getElementById("input1").value;
+            const pos98_parse = pos98.substring(86,98);
+            document.getElementById("cryptogram_amount").value = pos98_parse;
+
+            //Get issuer_app_byte_8
+            const pos100 = document.getElementById("input1").value;
+            const pos100_parse = pos100.substring(98,100);
+            document.getElementById("issuer_app_byte_8").value = pos100_parse;
+ 
+            //Get issuer_app_byte_9_16
+            const pos116 = document.getElementById("input1").value;
+            const pos116_parse = pos116.substring(100,116);
+            document.getElementById("issuer_app_byte_9_16").value = pos116_parse;
+
+            //Get issuer_app_byte_1
+            const pos118 = document.getElementById("input1").value;
+            const pos118_parse = pos118.substring(116,118);
+            document.getElementById("issuer_app_byte_1").value = pos118_parse;
+
+            //Get issuer_app_byte_17
+            const pos120 = document.getElementById("input1").value;
+            const pos120_parse = pos120.substring(118,120);
+            document.getElementById("issuer_app_byte_17").value = pos120_parse;
+
+            //Get issuer_app_byte_18_32
+            const pos150 = document.getElementById("input1").value;
+            const pos150_parse = pos150.substring(120,150);
+            document.getElementById("issuer_app_byte_18_32").value = pos150_parse;
+
+            //Get form_factor_indicator
+            const pos158 = document.getElementById("input1").value;
+            const pos158_parse = pos158.substring(150,158);
+            document.getElementById("form_factor_indicator").value = pos158_parse;
+
+            //Get issuer_scipt_1_result
+            const pos168 = document.getElementById("input1").value;
+            const pos168_parse = pos168.substring(158,168);
+            document.getElementById("issuer_scipt_1_result").value = pos168_parse;
+        }
+
+        function clearInput() {
+             document.getElementById("input1").value = "";
+        }
+    </script>
+
+</body>
+</html>

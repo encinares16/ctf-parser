@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Proceeds Calculator</title>
+</head>
+<body>
+    <h2>Net Proceeds Calculator</h2>
+
+    <label for="transactionAmount">Transaction Amount:</label>
+    <input type="number" id="transactionAmount" value="628" step="0.01"><br><br>
+
+    <label for="mdrRate">MDR Rate (%):</label>
+    <input type="number" id="mdrRate" value="0.5" step="0.01"><br><br>
+
+    <label for="pscRate">PSC EWT Rate (% of MDR):</label>
+    <input type="number" id="pscRate" value="2" step="0.01"><br><br>
+
+    <label for="dbpRate">DBP EWT Rate (% of Transaction):</label>
+    <input type="number" id="dbpRate" value="0.5" step="0.01"><br><br>
+
+    <button onclick="calculateNetProceeds()">Calculate</button>
+
+    <h3>Results:</h3>
+    <p>MDR: <span id="mdr"></span></p>
+    <p>PSC EWT: <span id="pscEwt"></span></p>
+    <p>Total MDR: <span id="totalMdr"></span></p>
+    <p>DBP EWT: <span id="dbpEwt"></span></p>
+    <p><strong>Net Proceeds: <span id="netProceeds"></span></strong></p>
+
+    <script>
+        function calculateNetProceeds() {
+            let transactionAmount = parseFloat(document.getElementById("transactionAmount").value);
+            let mdrRate = parseFloat(document.getElementById("mdrRate").value) / 100;
+            let pscRate = parseFloat(document.getElementById("pscRate").value) / 100;
+            let dbpRate = parseFloat(document.getElementById("dbpRate").value) / 100;
+
+            // MDR
+            let mdr = transactionAmount * mdrRate;
+
+            // PSC EWT
+            let pscEwt = mdr * pscRate;
+
+            // Total MDR after PSC EWT
+            let totalMdr = mdr - pscEwt;
+
+            // DBP EWT
+            let dbpEwt = transactionAmount * dbpRate;
+
+            // Net Proceeds
+            let netProceeds = transactionAmount - totalMdr - dbpEwt;
+
+            // Round to 2 decimal places
+            let roundedNetProceeds = netProceeds.toFixed(2);
+
+            // Display results
+            document.getElementById("mdr").innerText = mdr.toFixed(2);
+            document.getElementById("pscEwt").innerText = pscEwt.toFixed(2);
+            document.getElementById("totalMdr").innerText = totalMdr.toFixed(2);
+            document.getElementById("dbpEwt").innerText = dbpEwt.toFixed(2);
+            document.getElementById("netProceeds").innerText = roundedNetProceeds;
+        }
+    </script>
+</body>
+</html>
